@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <title>Album Foto pe Categorii</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #333;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .categorie {
+      margin: 30px;
+      padding: 20px;
+      background-color: #fff;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .categorie h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .toamna { color: #a0522d; }
+    .iarna { color: #3F93FC; }
+    .primavara { color: #3FC55E; }
+    .vara { color: #006B10; }
+
+    .gallery {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .photo {
+      width: 250px;
+      border: 1px solid #ccc;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      background-color: #fafafa;
+      padding: 10px;
+      border-radius: 6px;
+    }
+
+    .photo img {
+      width: 250px;
+      height: 380px;
+      object-fit: cover;
+      border-radius: 4px;
+      display: block;
+      margin: 0 auto;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .photo img:hover {
+      transform: scale(1.03);
+    }
+
+    footer {
+      background-color: #333;
+      color: white;
+      text-align: center;
+      padding: 10px;
+    }
+
+    /* Overlay pentru imagine mărită */
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.8);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+    }
+
+    .overlay img {
+      max-width: 90%;
+      max-height: 90%;
+      border: 5px solid white;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Albumul Meu Foto</h1>
+  </header>
+
+  <!-- Toamna -->
+  <div class="categorie">
+    <h2 class="toamna">Toamna</h2>
+    <div class="gallery">
+      <div class="photo"><img src="img/toamna/1.jpg" alt="Podul într-un basm"><p>Podul într-un basm</p></div>
+      <div class="photo"><img src="img/toamna/3.jpg" alt="Frunze aurii"><p>Frunze aurii</p></div>
+      <div class="photo"><img src="img/toamna/5.jpg" alt="Pisica toamna"><p>Pisica toamna</p></div>
+      <div class="photo"><img src="img/toamna/6.jpg" alt="Atmosfera de toamnă"><p>Atmosfera de toamnă</p></div>
+    </div>
+  </div>
+
+  <!-- Iarna -->
+  <div class="categorie">
+    <h2 class="iarna">Iarna</h2>
+    <div class="gallery">
+      <div class="photo"><img src="img/iarna/1.jpg" alt="Munți în zăpadă"><p>Munți în zăpadă</p></div>
+      <div class="photo"><img src="img/iarna/2.jpg" alt="Brazi înghețați"><p>Brazi înghețați</p></div>
+      <div class="photo"><img src="img/iarna/3.jpg" alt="Crăciun în familie"><p>Crăciun în familie</p></div>
+      <div class="photo"><img src="img/iarna/4.jpg" alt="Apus de iarnă"><p>Apus de iarnă</p></div>
+    </div>
+  </div>
+
+  <!-- Primăvara -->
+  <div class="categorie">
+    <h2 class="primavara">Primăvara</h2>
+    <div class="gallery">
+      <div class="photo"><img src="img/primavara/1.jpg" alt="Lalele"><p>Lalele</p></div>
+      <div class="photo"><img src="img/primavara/2.jpg" alt="Râu limpede"><p>Râu limpede</p></div>
+      <div class="photo"><img src="img/primavara/3.jpg" alt="Flori de cireș"><p>Flori de cireș</p></div>
+      <div class="photo"><img src="img/primavara/4.jpg" alt="Paște fericit"><p>Paște fericit!</p></div>
+    </div>
+  </div>
+
+  <!-- Vara -->
+  <div class="categorie">
+    <h2 class="vara">Vara</h2>
+    <div class="gallery">
+      <div class="photo"><img src="img/vara/1.jpg" alt="Cer albastru"><p>Cer albastru</p></div>
+      <div class="photo"><img src="img/vara/2.jpg" alt="Corabie pe mare"><p>Corabie pe mare</p></div>
+      <div class="photo"><img src="img/vara/3.jpg" alt="Festival de vară"><p>Festival de vară</p></div>
+      <div class="photo"><img src="img/vara/4.jpg" alt="Valuri și nisip"><p>Valuri și nisip</p></div>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 Albumul lui Kusnirenco</p>
+  </footer>
+
+  <!-- Overlay pentru imagine mărită -->
+  <div class="overlay" id="overlay" onclick="this.style.display='none'">
+    <img id="overlay-img" src="" alt="Imagine mărită">
+  </div>
+
+  <script>
+    const overlay = document.getElementById('overlay');
+    const overlayImg = document.getElementById('overlay-img');
+    const images = document.querySelectorAll('.photo img');
+
+    images.forEach(img => {
+      img.addEventListener('click', () => {
+        overlayImg.src = img.src;
+        overlay.style.display = 'flex';
+      });
+    });
+  </script>
+</body>
+</html>
